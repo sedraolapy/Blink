@@ -37,6 +37,15 @@ return [
         'rooftop' => 'سطحية',
     ],
 
+    'asset_meter_price_types' => [
+        'unipole' => 'يوني بول',
+        'bridge' => 'جسر',
+        'tunnel' => 'نفق',
+        'mural' => 'جدارية',
+        'rooftop' => 'سطحية',
+        'independent_led_screen' => 'شاشة إلكترونية مستقلة',
+    ],
+
     'booking_types' => [
         'local' => 'محلي',
         'foreign' => 'أجنبي',

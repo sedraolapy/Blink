@@ -22,6 +22,8 @@ class LedScreen extends Model implements HasMedia
         'longitude',
         'width',
         'height',
+        'local_price_per_meter',
+        'foreign_price_per_meter',
         'width_px',
         'height_px',
         'local_price',
@@ -31,6 +33,46 @@ class LedScreen extends Model implements HasMedia
     public array $translatable = [
         'location_name',
     ];
+
+
+    protected static function booted(): void
+    {
+        static::saving(function (LedScreen $screen) {
+
+            if ($screen->network_id !== null) {
+                $network = LedNetwork::query()
+                    ->findOrFail($screen->network_id);
+
+                $screen->local_price_per_meter = null;
+                $screen->foreign_price_per_meter = null;
+
+                $screen->local_price = $network->local_price;
+                $screen->foreign_price = $network->foreign_price;
+
+                return;
+            }
+
+            $meterPrice = AssetMeterPrice::query()
+                ->where('type', 'independent_led_screen')
+                ->first();
+
+            if (! $meterPrice) {
+                return;
+            }
+
+            $area = (float) $screen->width * (float) $screen->height;
+
+            $localRate = (float) $meterPrice->local_price_per_meter;
+            $foreignRate = (float) $meterPrice->foreign_price_per_meter;
+
+            $screen->local_price_per_meter = $localRate;
+            $screen->foreign_price_per_meter = $foreignRate;
+
+            $screen->local_price = round($area * $localRate, 2);
+            $screen->foreign_price = round($area * $foreignRate, 2);
+        });
+    }
+
 
     public function area()
     {
@@ -67,17 +109,16 @@ class LedScreen extends Model implements HasMedia
         );
     }
 
-    public function scopeGovernorate(Builder $query,?int $governorateId): Builder
+    public function scopeGovernorate(Builder $query, ?int $governorateId): Builder
     {
         return $query->when(
             $governorateId,
-            fn (Builder $query) =>
-                $query->whereHas('area',fn (Builder $query) =>
-                        $query->where('governorate_id',$governorateId)
-                )
+            fn (Builder $query) => $query->whereHas(
+                'area',
+                fn (Builder $query) => $query->where('governorate_id', $governorateId)
+            )
         );
     }
-
 
     public function registerMediaCollections(): void
     {

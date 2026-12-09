@@ -11,6 +11,8 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use App\Models\LedScreen;
 use Closure;
+use App\Models\LedNetwork;
+use Filament\Schemas\Components\Utilities\Set;
 class LedScreenForm
 {
     public static function configure(Schema $schema): Schema
@@ -58,7 +60,14 @@ class LedScreenForm
                     ->preload()
                     ->nullable()
                     ->live()
+                    ->afterStateUpdated(function ($state, Set $set): void {
+                        $network = filled($state)
+                            ? LedNetwork::find($state)
+                            : null;
 
+                        $set('local_price', $network?->local_price);
+                        $set('foreign_price', $network?->foreign_price);
+                    })
                     ->rule(
                         function (Get $get, ?LedScreen $record) {
                             return function (string $attribute,mixed $value,Closure $fail)
@@ -163,30 +172,17 @@ class LedScreenForm
                 TextInput::make('local_price')
                     ->label(__('filament/admin/led_screen_resource.local_price'))
                     ->numeric()
-                    ->minValue(0)
-                    ->required(
-                        fn (Get $get): bool => blank($get('network_id'))
-                    )
-                    ->disabled(
-                        fn (Get $get): bool => filled($get('network_id'))
-                    )
-                    ->dehydrated(
-                        fn (Get $get): bool => blank($get('network_id'))
-                    ),
+                    ->visible(fn (Get $get): bool => filled($get('network_id')))
+                    ->disabled()
+                    ->dehydrated(false),
 
                 TextInput::make('foreign_price')
                     ->label(__('filament/admin/led_screen_resource.foreign_price'))
                     ->numeric()
-                    ->minValue(0)
-                    ->required(
-                        fn (Get $get): bool => blank($get('network_id'))
-                    )
-                    ->disabled(
-                        fn (Get $get): bool => filled($get('network_id'))
-                    )
-                    ->dehydrated(
-                        fn (Get $get): bool => blank($get('network_id'))
-                    ),
+                    ->visible(fn (Get $get): bool => filled($get('network_id')))
+                    ->disabled()
+                    ->dehydrated(false),
+
 
                 SpatieMediaLibraryFileUpload::make('led_screen_video')
                     ->label(__('filament/admin/led_screen_resource.video'))

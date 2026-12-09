@@ -37,6 +37,15 @@ return [
         'rooftop' => 'Rooftop',
     ],
 
+    'asset_meter_price_types' => [
+        'unipole' => 'Unipole',
+        'bridge' => 'Bridge',
+        'tunnel' => 'Tunnel',
+        'mural' => 'Mural',
+        'rooftop' => 'Rooftop',
+        'independent_led_screen' => 'Independent LED Screen',
+    ],
+
     'booking_types' => [
         'local' => 'Local',
         'foreign' => 'Foreign',

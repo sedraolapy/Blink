@@ -81,18 +81,6 @@ class ExternalAssetForm
                     ->required()
                     ->minValue(0),
 
-                TextInput::make('local_price')
-                    ->label(__('filament/admin/external_asset_resource.local_price'))
-                    ->numeric()
-                    ->required()
-                    ->minValue(0),
-
-                TextInput::make('foreign_price')
-                    ->label(__('filament/admin/external_asset_resource.foreign_price'))
-                    ->numeric()
-                    ->required()
-                    ->minValue(0),
-
                 SpatieMediaLibraryFileUpload::make('external_asset_video')
                     ->label(__('filament/admin/external_asset_resource.video'))
                     ->collection('external_asset_video')

@@ -20,6 +20,26 @@ class LedNetwork extends Model
         'location_name',
     ];
 
+
+    protected static function booted(): void
+    {
+        static::saved(function (LedNetwork $network) {
+            if (! $network->wasChanged(['local_price', 'foreign_price'])) {
+                return;
+            }
+
+            $network->screens()
+                ->get()
+                ->each(function (LedScreen $screen) use ($network) {
+                    $screen->local_price = $network->local_price;
+                    $screen->foreign_price = $network->foreign_price;
+
+                    $screen->save();
+                });
+        });
+    }
+
+
     public function screens()
     {
         return $this->hasMany(LedScreen::class, 'network_id');
@@ -57,5 +77,5 @@ class LedNetwork extends Model
             }
         );
     }
-    
+
 }
