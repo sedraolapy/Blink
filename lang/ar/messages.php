@@ -145,4 +145,10 @@ return [
     'institution_outdoor_report' => [
         'retrieved' => 'تم جلب تقرير المؤسسة للخارجي بنجاح.',
     ],
+
+    'customer_contracts_export' => [
+        'no_contracts_found' => 'لم يتم العثور على عقود مطابقة.',
+        'permission_denied' => 'ليس لديك صلاحية لتصدير العقود.',
+        'unexpected_error' => 'حدث خطأ غير متوقع أثناء تصدير العقود.',
+    ],
 ];

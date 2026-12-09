@@ -147,4 +147,11 @@ return [
     'institution_outdoor_report' => [
         'retrieved' => 'Institution outdoor report retrieved successfully.',
     ],
+
+    'customer_contracts_export' => [
+        'no_contracts_found' => 'No matching contracts found.',
+        'permission_denied' => 'Permission denied.',
+        'unexpected_error' => 'An unexpected error occurred while exporting contracts.',
+    ],
+
 ];

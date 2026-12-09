@@ -13,6 +13,10 @@ use App\Http\Resources\Customer\CustomerResource;
 use App\Models\Customer;
 use App\Services\Customer\CustomerService;
 use Illuminate\Http\Request;
+use App\Http\Requests\Customer\CustomerContractsExportRequest;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Throwable;
+
 
 class CustomerController extends Controller
 {
@@ -84,5 +88,37 @@ class CustomerController extends Controller
             200,
             $bookings
         );
+    }
+
+    public function exportContracts(CustomerContractsExportRequest $request,int $customer_id)
+    {
+        try {
+            $export = $this->customerService->exportContracts($customer_id,$request->validated());
+
+            if (! $export) {
+                return response()->json([
+                    'code' => 'no_contracts_found',
+                    'message' => __('messages.customer_contracts_export.no_contracts_found'),
+                ], 404);
+            }
+
+            return response()
+                ->download(
+                    $export['path'],
+                    $export['filename'],
+                    ['Content-Type' => 'application/zip',]
+                )
+                ->deleteFileAfterSend(true);
+
+        } catch (ModelNotFoundException $exception) {
+            throw $exception;
+
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return response()->json([
+                'message' => __('messages.customer_contracts_export.unexpected_error'),
+            ], 500);
+        }
     }
 }

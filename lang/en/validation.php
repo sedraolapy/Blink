@@ -247,6 +247,17 @@ return [
         ],
     ],
 
+    'customer_contracts_export' => [
+        'from_date' => [
+            'date_format' => 'The from date must be in YYYY-MM-DD format.',
+        ],
+
+        'to_date' => [
+            'date_format' => 'The to date must be in YYYY-MM-DD format.',
+            'after_or_equal' => 'The to date must be after or equal to the from date.',
+        ],
+    ],
+
     'map' => [
         'search' => [
             'string' => 'The search value must be a string.',

@@ -56,6 +56,7 @@ Route::middleware('localization')->group(function () {
             // Customers
             Route::apiResource('customers', CustomerController::class)->only(['index', 'show']);
             Route::get('/customers/{id}/bookings',[CustomerController::class, 'bookings']);
+            Route::get('/customers/{customer_id}/contracts/export',[CustomerController::class, 'exportContracts']);
 
             // Advertising periods
             Route::get('/periods',[AdvertisingPeriodController::class, 'index']);

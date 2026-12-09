@@ -256,6 +256,19 @@ return [
             ],
         ],
 
+        'customer_contracts_export' => [
+            'from_date' => [
+                'date_format' => 'يجب أن يكون تاريخ البداية بالصيغة YYYY-MM-DD.',
+            ],
+
+            'to_date' => [
+                'date_format' => 'يجب أن يكون تاريخ النهاية بالصيغة YYYY-MM-DD.',
+                'after_or_equal' => 'يجب أن يكون تاريخ النهاية بعد أو مساويًا لتاريخ البداية.',
+            ],
+
+            
+        ],
+
         'map' => [
             'search' => [
                 'string' => 'يجب أن تكون قيمة البحث نصًا.',
@@ -487,6 +500,8 @@ return [
         ],
 
     ],
+
+
 
 
 ];
